@@ -1,0 +1,254 @@
+.noticeboard {
+  display: flex;
+  width: 100%;
+
+  .noticeboardContainer {
+    flex: 6;
+    background: var(--background-secondary);
+    min-height: 100vh;
+  }
+
+  .noticeboardContent {
+    max-width: 700px;
+    margin: 32px auto;
+    padding: 32px 16px;
+    background: var(--background-primary);
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  .noticeboardTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25em;
+    color: var(--primary-color);
+    text-align: center;
+  }
+
+  .noticeboardSubtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 2em;
+    text-align: center;
+  }
+
+  .noticeSearchBar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5em;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .noticeSearchBar select,
+  .noticeSearchBar input[type="date"],
+  .noticeSearchBar input[type="text"] {
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: var(--background-primary);
+    color: var(--text-secondary);
+    min-width: 120px;
+  }
+  .noticeSearchBar button.noticeSearchClear {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .noticeSearchBar button.noticeSearchClear:hover {
+    background: var(--primary-color-dark, #0056b3);
+  }
+
+  .noticeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--background-tertiary);
+    padding: 18px 16px 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 2em;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+
+    input, textarea, select {
+      font-size: 1rem;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--background-primary);
+      color: var(--text-secondary);
+      resize: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    button {
+      align-self: flex-end;
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+    button:disabled {
+      background: var(--text-muted);
+      cursor: not-allowed;
+    }
+  }
+  .noticeFormCategory {
+    min-width: 180px;
+    font-weight: 500;
+  }
+
+  .noticeboardLoading,
+  .noticeboardError,
+  .noticeboardEmpty {
+    text-align: center;
+    color: var(--text-muted);
+    margin: 2em 0;
+    font-size: 1.1rem;
+  }
+
+  .noticeList {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 1.5em;
+  }
+
+  .noticeCard {
+    background: var(--background-tertiary);
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    padding: 18px 20px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 4px solid var(--primary-color);
+    transition: box-shadow 0.2s;
+  }
+  .noticeCard:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  }
+  .noticeCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .noticeCardTitle {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary-color);
+  }
+  .noticeCardCategory {
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    background: var(--background-secondary);
+    border-radius: 5px;
+    padding: 2px 10px;
+    font-weight: 500;
+    margin-left: 8px;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  .noticeCardDate {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .noticeCardMessage {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    white-space: pre-line;
+  }
+
+  .noticeCardActions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .noticeEditBtn, .noticeDeleteBtn {
+    padding: 5px 16px;
+    border-radius: 5px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .noticeEditBtn {
+    background: var(--primary-color);
+    color: #fff;
+  }
+  .noticeEditBtn:hover {
+    background: var(--primary-color-dark, #0056b3);
+  }
+  .noticeDeleteBtn {
+    background: #e74c3c;
+    color: #fff;
+  }
+  .noticeDeleteBtn:hover {
+    background: #c0392b;
+  }
+  .noticeForm button[type="button"] {
+    background: #aaa;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .noticeForm button[type="button"]:hover {
+    background: #888;
+  }
+
+  .noticeCardArchived {
+    background: #e0e0e0;
+    color: #666;
+    font-size: 0.95rem;
+    font-style: italic;
+    border-radius: 5px;
+    padding: 2px 10px;
+    margin-left: 8px;
+    margin-right: 8px;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .noticeCardExpiry {
+    background: #f5e6b5;
+    color: #b8860b;
+    font-size: 0.95rem;
+    border-radius: 5px;
+    padding: 2px 10px;
+    margin-left: 8px;
+    margin-right: 8px;
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .noticeFormExpiryDate {
+    min-width: 180px;
+    font-weight: 500;
+  }
+} 

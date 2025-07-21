@@ -1,0 +1,274 @@
+@import '../../style/colors.scss';
+
+.stats {
+  display: flex;
+  background-color: var(--background-secondary);
+
+  .statsContainer {
+    flex: 6;
+
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      margin: 20px 20px 0 20px;
+      background: var(--background-primary);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px var(--shadow-light);
+      border: 1px solid var(--border-light);
+      
+      h1 {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+    }
+
+    .stat-widgets {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      margin: 0 0 10px 0;
+    }
+
+    .stat-card {
+      background: var(--background-primary);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px var(--shadow-light);
+      border: 1px solid var(--border-light);
+      transition: transform 0.2s ease-in-out;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--shadow-medium);
+      }
+      
+      .MuiCardContent-root {
+        padding: 20px;
+        
+        .MuiTypography-h4 {
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+        
+        .MuiTypography-body2 {
+          color: var(--text-secondary);
+          font-weight: 500;
+        }
+        
+        .MuiTypography-caption {
+          color: var(--text-secondary);
+          font-size: 0.75rem;
+        }
+      }
+    }
+
+    .charts {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      
+      .chart {
+        background: var(--background-primary);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px var(--shadow-light);
+        border: 1px solid var(--border-light);
+        
+        .title {
+          margin-bottom: 20px;
+          font-weight: 600;
+          color: var(--text-primary);
+        }
+        
+        .chartGrid {
+          stroke: rgb(228, 225, 225);
+        }
+      }
+    }
+
+    .listContainer {
+      box-shadow: 0 2px 8px var(--shadow-light);
+      padding: 20px;
+      margin: 20px;
+      background-color: var(--background-primary);
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      
+      .listTitle {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 15px;
+      }
+    }
+
+    // Responsive design
+    @media (max-width: 1024px) {
+      .stat-widgets,
+      .charts {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 768px) {
+      .stat-widgets,
+      .charts {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+      }
+      .stats-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 480px) {
+      .stats-header {
+        .MuiBox-root {
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+    }
+  }
+}
+
+// Dialog styles
+.MuiDialog-root {
+  .MuiDialog-paper {
+    border-radius: 12px;
+    .MuiDialogTitle-root {
+      background: var(--primary-color);
+      color: white;
+      border-radius: 12px 12px 0 0;
+    }
+    .MuiDialogContent-root {
+      padding: 20px;
+    }
+    .MuiDialogActions-root {
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+    }
+  }
+}
+
+// Card styles for payment selection
+.MuiCard-root.payment-selection-card {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent;
+  &:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+  }
+  &.selected {
+    border-color: var(--primary-color);
+    background-color: rgba(243, 103, 140, 0.08);
+  }
+}
+
+// Alert styles
+.MuiAlert-root {
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+// Chip styles
+.MuiChip-root {
+  font-weight: 500;
+  &.MuiChip-colorSuccess {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+  &.MuiChip-colorWarning {
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+  &.MuiChip-colorError {
+    background-color: #ffebee;
+    color: #d32f2f;
+  }
+}
+
+// Form control styles
+.MuiFormControl-root {
+  .MuiInputLabel-root {
+    color: var(--text-secondary);
+  }
+  .MuiOutlinedInput-root {
+    &:hover .MuiOutlinedInput-notchedOutline {
+      border-color: var(--primary-color);
+    }
+    &.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: var(--primary-color);
+    }
+  }
+}
+
+// Button styles
+.MuiButton-root {
+  &.MuiButton-outlined {
+    border-width: 2px;
+    &:hover {
+      border-width: 2px;
+    }
+  }
+  &.MuiButton-contained {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    &:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// Loading states
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  border-radius: 12px;
+}
+
+// Animation for cards
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+// Dark mode support
+.app.dark {
+  .stats {
+    background-color: var(--background-secondary);
+    .statsContainer {
+      .stat-card {
+        background: var(--background-primary);
+        color: var(--text-primary);
+      }
+      .charts .chart {
+        background: var(--background-primary);
+        color: var(--text-primary);
+      }
+      .listContainer {
+        background: var(--background-primary);
+        color: var(--text-primary);
+      }
+    }
+  }
+} 

@@ -1,0 +1,242 @@
+.login {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3678c 0%, #fcced9 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: none;
+    opacity: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(243,103,140,0.08) 0%, transparent 70%);
+    animation: rotate 30s linear infinite;
+  }
+
+  .MuiContainer-root {
+    position: relative;
+    z-index: 1;
+  }
+
+  .MuiPaper-root {
+    transition: all 0.3s ease;
+    background: #fff !important;
+    color: #0f172a;
+    border: 1.5px solid #f3678c;
+    box-shadow: 0 8px 32px rgba(243, 103, 140, 0.08);
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(243, 103, 140, 0.13);
+    }
+  }
+
+  .MuiTextField-root {
+    .MuiOutlinedInput-root {
+      transition: all 0.3s ease;
+      background: #f8fafc;
+      color: #0f172a;
+      &:hover {
+        .MuiOutlinedInput-notchedOutline {
+          border-color: #f3678c;
+        }
+      }
+      &.Mui-focused {
+        .MuiOutlinedInput-notchedOutline {
+          border-color: #f3678c;
+          border-width: 2px;
+        }
+      }
+    }
+    .MuiInputLabel-root {
+      color: #f3678c !important;
+    }
+  }
+
+  .MuiButton-root {
+    transition: all 0.3s ease;
+    text-transform: none;
+    font-weight: 600;
+    font-size: 1rem;
+    background: #f3678c;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(243, 103, 140, 0.08);
+    &:hover {
+      background: #e91e63;
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(243, 103, 140, 0.18);
+    }
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .MuiAlert-root {
+    transition: all 0.3s ease;
+  }
+
+  .MuiTypography-root {
+    color: #0f172a;
+    &.gradient-text {
+      background: linear-gradient(45deg, #f3678c, #e91e63);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  .MuiInputAdornment-root {
+    .MuiSvgIcon-root {
+      color: #f3678c;
+    }
+  }
+
+  .MuiSvgIcon-root {
+    transition: all 0.3s ease;
+    color: #f3678c;
+  }
+
+  .demo-credentials {
+    background: linear-gradient(45deg, rgba(243, 103, 140, 0.08), rgba(252, 206, 217, 0.08));
+    border: 1px solid rgba(243, 103, 140, 0.18);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    transition: all 0.3s ease;
+    color: #0f172a;
+    &:hover {
+      background: linear-gradient(45deg, rgba(243, 103, 140, 0.13), rgba(252, 206, 217, 0.13));
+      transform: translateY(-1px);
+    }
+  }
+
+  .MuiFormHelperText-root {
+    &.Mui-error {
+      color: #e91e63;
+      font-weight: 500;
+    }
+  }
+
+  // Floating animation for background elements
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  // Rotating animation for background elements
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 600px) {
+    .MuiContainer-root {
+      padding: 16px;
+    }
+    .MuiPaper-root {
+      padding: 24px;
+    }
+    .MuiTypography-h3 {
+      font-size: 2rem;
+    }
+  }
+
+  // Dark mode support
+  &.dark {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    
+    .MuiPaper-root {
+      background: rgba(44, 62, 80, 0.95);
+      color: white;
+    }
+    
+    .MuiTextField-root {
+      .MuiOutlinedInput-root {
+        .MuiOutlinedInput-notchedOutline {
+          border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        &:hover {
+          .MuiOutlinedInput-notchedOutline {
+            border-color: #667eea;
+          }
+        }
+      }
+    }
+  }
+
+  // Loading animation
+  .MuiCircularProgress-root {
+    color: #f3678c;
+  }
+
+  // Button states
+  .MuiButton-contained {
+    &.Mui-disabled {
+      background: rgba(0, 0, 0, 0.12) !important;
+      color: rgba(0, 0, 0, 0.26) !important;
+    }
+  }
+}
+
+// Dark mode support
+.app.dark {
+  .login {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    
+    .loginContainer {
+      .MuiPaper-root {
+        background: rgba(44, 62, 80, 0.95);
+        color: #ecf0f1;
+        
+        .MuiTypography-h4 {
+          color: #ecf0f1;
+        }
+        
+        .MuiTextField-root {
+          .MuiOutlinedInput-root {
+            background-color: rgba(255, 255, 255, 0.05);
+            
+            .MuiOutlinedInput-input {
+              color: #ecf0f1;
+            }
+          }
+          
+          .MuiInputLabel-root {
+            color: #bdc3c7;
+            
+            &.Mui-focused {
+              color: #667eea;
+            }
+          }
+        }
+        
+        .MuiTypography-body2 {
+          color: #bdc3c7;
+        }
+      }
+    }
+  }
+} 

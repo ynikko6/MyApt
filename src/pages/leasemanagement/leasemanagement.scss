@@ -1,0 +1,260 @@
+.leaseManagement {
+  display: flex;
+
+  .leaseManagementContainer {
+    flex: 6;
+
+    .leaseContent {
+      padding: 20px;
+
+      .actionPrompt {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+
+        .promptContent {
+          background: white;
+          border-radius: 12px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+          min-width: 400px;
+          max-width: 500px;
+          padding: 24px;
+
+          h3 {
+            margin: 0 0 8px 0;
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+          }
+
+          p {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-size: 14px;
+          }
+
+          .promptButtons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            .promptBtn {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              padding: 10px 20px;
+              border: none;
+              border-radius: 6px;
+              font-size: 14px;
+              font-weight: 500;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              
+              i {
+                font-size: 14px;
+              }
+
+              &:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                transform: none !important;
+                box-shadow: none !important;
+              }
+
+              &.viewBtn {
+                background: #28a745;
+                color: white;
+                
+                &:hover:not(:disabled) {
+                  background: #218838;
+                  transform: translateY(-1px);
+                  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+                }
+              }
+
+              &.printBtn {
+                background: #007bff;
+                color: white;
+                
+                &:hover:not(:disabled) {
+                  background: #0056b3;
+                  transform: translateY(-1px);
+                  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+                }
+              }
+
+              &.pdfBtn {
+                background: #dc3545;
+                color: white;
+                
+                &:hover:not(:disabled) {
+                  background: #c82333;
+                  transform: translateY(-1px);
+                  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+                }
+              }
+
+              &.cancelBtn {
+                background: #6c757d;
+                color: white;
+                
+                &:hover:not(:disabled) {
+                  background: #5a6268;
+                  transform: translateY(-1px);
+                  box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+                }
+              }
+            }
+          }
+
+          .processingMessage {
+            text-align: center;
+            margin-top: 16px;
+            color: #007bff;
+            font-size: 14px;
+            font-weight: 500;
+
+            i {
+              margin-right: 8px;
+            }
+          }
+        }
+      }
+
+      .selectedInfo {
+        text-align: center;
+        margin-bottom: 16px;
+        padding: 12px;
+        background: #e3f2fd;
+        border-radius: 8px;
+        border-left: 4px solid #007bff;
+
+        span {
+          color: #1976d2;
+          font-weight: 500;
+          font-size: 14px;
+        }
+      }
+    
+      .leasePlaceholders {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        max-width: 100%;
+        overflow-x: auto;
+
+        .leaseImageContainer {
+          position: relative;
+          max-width: 400px;
+          width: 400px;
+          height: 533px;
+          border-radius: 8px;
+          overflow: hidden;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+          transition: all 0.3s ease;
+          cursor: pointer;
+          flex-shrink: 0;
+
+          &:nth-child(2) {
+            max-width: 400px;
+            width: 400px;
+            height: 533px;
+            align-self: flex-start;
+          }
+
+          &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+
+            .imageOverlay {
+              opacity: 1;
+            }
+          }
+
+          .leaseImage {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            background: #eee;
+
+            &.leaseImageSmall {
+              max-width: 100%;
+              width: 100%;
+              height: 100%;
+              max-height: 100%;
+            }
+          }
+
+          .imageOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+
+            span {
+              color: white;
+              font-size: 14px;
+              font-weight: 500;
+              text-align: center;
+              padding: 16px;
+
+              i {
+                margin-right: 8px;
+                font-size: 16px;
+              }
+            }
+          }
+
+          &.selected {
+            border: 3px solid #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+            transform: translateY(-2px);
+          }
+
+          .imageCaption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+
+            i {
+              margin-right: 8px;
+              font-size: 16px;
+            }
+          }
+
+          &:hover .imageCaption {
+            transform: translateY(0);
+          }
+        }
+      }
+    }
+  }   
+}
+

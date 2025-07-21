@@ -1,0 +1,58 @@
+.register {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3678c 0%, #fcced9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  
+  .MuiContainer-root {
+    max-width: 600px;
+  }
+  
+  .MuiPaper-root {
+    backdrop-filter: blur(10px);
+    background: #fff !important;
+    color: #0f172a;
+    border: 1.5px solid #f3678c;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(243, 103, 140, 0.08);
+  }
+  
+  .MuiTextField-root {
+    .MuiOutlinedInput-root {
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      &:hover .MuiOutlinedInput-notchedOutline {
+        border-color: #f3678c;
+      }
+      &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-color: #f3678c;
+      }
+    }
+    .MuiInputLabel-root {
+      color: #f3678c !important;
+    }
+  }
+  
+  .MuiButton-contained {
+    border-radius: 8px;
+    text-transform: none;
+    font-weight: 600;
+    font-size: 16px;
+    background: #f3678c;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(243, 103, 140, 0.08);
+    &:hover {
+      background: #e91e63;
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(243, 103, 140, 0.18);
+    }
+  }
+  
+  .MuiAlert-root {
+    border-radius: 8px;
+  }
+} 

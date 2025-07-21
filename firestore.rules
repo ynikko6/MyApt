@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Users collection - allow admins full access, users can read/write their own data
+    match /users/{userId} {
+      allow read, write, delete: if request.auth != null && isAdmin();
+      allow read, write: if request.auth != null && 
+        (request.auth.uid == resource.data.uid || 
+         request.auth.uid == request.resource.data.uid ||
+         (!resource.exists && request.auth.uid == request.resource.data.uid));
+    }
+    
+    // Allow authenticated users to read all users (for admin purposes)
+    match /users/{userId} {
+      allow read: if request.auth != null;
+    }
+    
+    // Allow authenticated users to create new user documents
+    match /users/{document=**} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Test collection for debugging
+    match /test/{document} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Apartments collection - admins have full access
+    match /apartments/{apartmentId} {
+      allow read: if request.auth != null;
+      allow write, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Allow listing apartments - all authenticated users can list
+    match /apartments/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Payments collection - admins have full access, tenants can read and update their own
+    match /payments/{paymentId} {
+      allow read: if request.auth != null;
+      allow write, delete: if request.auth != null && isAdmin();
+      allow update: if request.auth != null && (isAdmin() || resource.data.tenantId == request.auth.uid);
+    }
+    
+    // Allow listing payments - tenants see their own, admins see all
+    match /payments/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Maintenance collection - admins have full access, tenants can read and create their own
+    match /maintenance/{maintenanceId} {
+      allow read: if request.auth != null;
+      allow write, delete: if request.auth != null && isAdmin();
+      allow create: if request.auth != null && request.resource.data.requestedBy == request.auth.uid;
+    }
+    
+    // Allow listing maintenance - tenants see their own, admins see all
+    match /maintenance/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Messages collection - users can read messages they're involved in
+    match /messages/{messageId} {
+      allow read: if request.auth != null && 
+        (resource.data.senderId == request.auth.uid || 
+         resource.data.receiverId == request.auth.uid);
+      allow create: if request.auth != null && 
+        request.resource.data.senderId == request.auth.uid;
+      allow update: if request.auth != null && 
+        (resource.data.senderId == request.auth.uid || 
+         resource.data.receiverId == request.auth.uid);
+    }
+    
+    // Allow listing messages - users see conversations they're involved in
+    match /messages/{document=**} {
+      allow list: if request.auth != null;
+    }
+    
+    // Notifications collection - users can read their own notifications, admins can write/delete
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && resource.data.recipientId == request.auth.uid;
+      allow write, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Allow listing notifications - users see their own, admins see all
+    match /notifications/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Notices collection - admins have full access, all users can read
+    match /notices/{noticeId} {
+      allow read: if request.auth != null;
+      allow write, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Allow listing notices - all authenticated users can list
+    match /notices/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Backup and Restore collections - admin only
+    match /backups/{backupId} {
+      allow read, write, delete: if request.auth != null && isAdmin();
+    }
+    
+    match /restores/{restoreId} {
+      allow read, write, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Allow listing backups and restores - admin only
+    match /backups/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    match /restores/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // Data clears collection - admin only
+    match /dataClears/{clearId} {
+      allow read, write, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Allow listing data clears - admin only
+    match /dataClears/{document=**} {
+      allow list: if request.auth != null && isAdmin();
+    }
+    
+    // TEMPORARY: Logs collection - allow all authenticated users for testing
+    // TODO: Change back to admin-only after debugging
+    match /logs/{logId} {
+      allow read, write, delete: if request.auth != null;
+    }
+    
+    // TEMPORARY: Allow listing logs - all authenticated users for testing
+    // TODO: Change back to admin-only after debugging
+    match /logs/{document=**} {
+      allow list: if request.auth != null;
+    }
+  }
+} 

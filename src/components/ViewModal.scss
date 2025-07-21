@@ -1,0 +1,279 @@
+.view-modal {
+  .MuiDialog-paper {
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .modal-title {
+    background: #f3678c;
+    color: #fff;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+
+    .title-content {
+      h6 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.25rem;
+        color: #fff;
+      }
+    }
+
+    .title-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .refresh-button {
+        color: #fff;
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .rotating {
+          animation: rotate 1s linear infinite;
+        }
+      }
+
+      .close-button {
+        color: #fff;
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+      }
+    }
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .modal-body {
+    padding: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #fff;
+  }
+
+  .modal-actions {
+    padding: 16px 24px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+  }
+
+  .modal-content {
+    padding: 24px;
+    background: #fff;
+    color: #0f172a;
+
+    .user-header,
+    .apartment-header,
+    .payment-header,
+    .maintenance-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+
+      .user-avatar,
+      .apartment-icon,
+      .payment-icon,
+      .maintenance-icon {
+        width: 60px;
+        height: 60px;
+        padding: 12px;
+        border-radius: 12px;
+        background: #f3678c;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .user-info,
+      .apartment-info,
+      .payment-info,
+      .maintenance-info {
+        flex: 1;
+
+        .user-name,
+        .apartment-title,
+        .payment-title,
+        .maintenance-title {
+          margin: 0 0 4px 0;
+          font-weight: 600;
+          color: #0f172a;
+        }
+
+        .user-email,
+        .apartment-building,
+        .payment-tenant,
+        .maintenance-apartment {
+          margin: 0;
+          color: #475569;
+          font-size: 0.875rem;
+        }
+
+        .role-chip {
+          margin-top: 8px;
+        }
+      }
+    }
+
+    .divider {
+      margin: 24px 0;
+      background-color: #e9ecef;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+
+      .detail-item {
+        background: #fff !important;
+        border: 2px solid #f3678c;
+        border-radius: 10px;
+        padding: 18px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        .detail-icon {
+          color: #f3678c;
+          font-size: 1.7rem;
+        }
+        .detail-label {
+          color: #475569;
+          font-size: 0.8rem;
+          font-weight: 600;
+          margin-bottom: 2px;
+        }
+        p, .MuiTypography-body2 {
+          color: #0f172a;
+          font-size: 1rem;
+          margin: 0;
+        }
+      }
+    }
+
+    .status-section {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+
+      .section-title {
+        margin: 0 0 12px 0;
+        color: #0f172a;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .status-chip {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .edit-status-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        
+        .status-select {
+          min-width: 150px;
+        }
+        
+        .status-buttons {
+          display: flex;
+          gap: 8px;
+        }
+      }
+      
+      .status-display {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+        .edit-button {
+          color: #f3678c;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            color: #e91e63;
+            transform: scale(1.1);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Status colors
+.cellWithRole {
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+
+  &.admin {
+    background-color: #ffe0ef;
+    color: #f3678c;
+  }
+
+  &.tenant {
+    background-color: #e0f7fa;
+    color: #059669;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .view-modal {
+    .modal-content {
+      padding: 16px;
+
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .user-header,
+      .apartment-header,
+      .payment-header,
+      .maintenance-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+
+        .user-avatar {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+
+        .apartment-icon,
+        .payment-icon,
+        .maintenance-icon {
+          width: 50px;
+          height: 50px;
+          padding: 10px;
+        }
+      }
+    }
+  }
+} 
